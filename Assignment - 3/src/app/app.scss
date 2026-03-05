@@ -1,0 +1,51 @@
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-weight: 600;
+  font-size: 22px;
+  margin: 0;
+}
+
+header button {
+  padding: 8px 18px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+header button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(25,118,210,0.3);
+}
+
+.layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.form-section,
+.preview-section {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+}

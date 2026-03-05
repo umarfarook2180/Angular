@@ -1,0 +1,36 @@
+<!-- <header class="header">
+  ShopVerse Product Dashboard
+</header> -->
+<header class="header">
+  ShopVerse Product Dashboard
+</header>
+
+<div class="dashboard-container">
+
+<div class="page-container">
+
+  <button class="add-btn" (click)="openForm()">
+    + Add Product
+  </button>
+
+<app-product-list
+  *ngIf="!selectedProduct && !showForm"
+  (productSelected)="onProductSelected($event)"
+>
+</app-product-list>
+
+<app-product-detail
+  *ngIf="selectedProduct"
+  [product]="selectedProduct"
+  (back)="clearSelection()"
+  (edit)="startEditing($event)"
+>
+</app-product-detail>
+
+<app-product-form
+  *ngIf="showForm"
+  [productToEdit]="editingProduct"
+  (formClosed)="closeForm()"
+>
+</app-product-form>
+</div>

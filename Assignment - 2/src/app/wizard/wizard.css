@@ -1,0 +1,92 @@
+/* Soft background */
+.page-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2f7, #f9fbfd);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Main Card */
+.wizard-card {
+  width: 100%;
+  max-width: 900px;
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    0 16px 48px rgba(0, 0, 0, 0.06);
+}
+
+/* Page Title */
+.title {
+  margin-bottom: 30px;
+  font-weight: 600;
+  font-size: 26px;
+  text-align: center;
+  color: #1e293b;
+}
+
+/* Remove stepper line */
+::ng-deep .mat-stepper-horizontal-line {
+  display: none !important;
+}
+
+/* Remove circle icons */
+::ng-deep .mat-step-icon {
+  display: none !important;
+}
+
+/* Step header container spacing */
+::ng-deep .mat-horizontal-stepper-header-container {
+  margin-bottom: 30px;
+}
+
+/* Premium Tab Style */
+::ng-deep .mat-step-header {
+  flex: 1;
+  height: 48px;
+  border-radius: 10px;
+  margin-right: 12px;
+  background: #f1f5f9;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  justify-content: center;
+}
+
+/* Remove margin on last tab */
+::ng-deep .mat-step-header:last-child {
+  margin-right: 0;
+}
+
+/* Active Tab */
+::ng-deep .mat-step-header.mat-active {
+  background: #2563eb !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Button Layout */
+.button-row {
+  margin-top: 40px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.space-between {
+  justify-content: space-between;
+}
+
+/* Improve Buttons */
+button[mat-flat-button] {
+  padding: 8px 22px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+button[mat-stroked-button] {
+  padding: 8px 20px;
+  border-radius: 8px;
+}

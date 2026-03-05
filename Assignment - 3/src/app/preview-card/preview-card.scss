@@ -1,0 +1,31 @@
+.card {
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  color: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 40px;
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.card p {
+  margin: 6px 0;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.card strong {
+  display: block;
+  margin-top: 15px;
+}
+
+.card span {
+  font-size: 18px;
+  margin-right: 3px;
+}

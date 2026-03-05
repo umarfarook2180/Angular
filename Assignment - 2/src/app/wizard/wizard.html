@@ -1,0 +1,76 @@
+<div class="page-bg">
+
+  <div class="wizard-card">
+
+    <h1 class="title">Tech Horizons Registration</h1>
+
+    <mat-horizontal-stepper linear class="premium-stepper">
+
+      <!-- STEP 1 -->
+      <mat-step [stepControl]="personalInfoGroup">
+        <ng-template matStepLabel>Account Information</ng-template>
+
+        <app-personal-step
+          [group]="personalInfoGroup">
+        </app-personal-step>
+
+        <div class="button-row">
+          <button mat-flat-button color="primary"
+                  matStepperNext
+                  [disabled]="personalInfoGroup.invalid">
+            Continue →
+          </button>
+        </div>
+      </mat-step>
+
+      <!-- STEP 2 -->
+      <mat-step [stepControl]="sessionsArray">
+        <ng-template matStepLabel>Personal Details</ng-template>
+
+        <app-session-step
+          [sessions]="sessionsArray">
+        </app-session-step>
+
+        <div class="button-row space-between">
+          <button mat-stroked-button
+                  matStepperPrevious>
+            ← Back
+          </button>
+
+          <button mat-flat-button
+                  color="primary"
+                  matStepperNext
+                  [disabled]="sessionsArray.length === 0">
+            Continue →
+          </button>
+        </div>
+      </mat-step>
+
+      <!-- STEP 3 -->
+      <mat-step>
+        <ng-template matStepLabel>Preview & Confirm</ng-template>
+
+        <app-review-step
+          [form]="registrationForm">
+        </app-review-step>
+
+        <div class="button-row space-between">
+          <button mat-stroked-button
+                  matStepperPrevious>
+            ← Back
+          </button>
+
+          <button mat-flat-button
+                  color="primary"
+                  [disabled]="registrationForm.invalid"
+                  (click)="submit()">
+            Confirm Registration
+          </button>
+        </div>
+      </mat-step>
+
+    </mat-horizontal-stepper>
+
+  </div>
+
+</div>

@@ -1,0 +1,36 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+
+  <label>Name *</label>
+  <input type="text" formControlName="name" />
+  <div *ngIf="form.controls['name'].invalid && form.controls['name'].touched">
+    Name is required
+  </div>
+
+  <label>Email *</label>
+  <input type="email" formControlName="email" />
+  <div *ngIf="form.controls['email'].invalid && form.controls['email'].touched">
+    Valid email required
+  </div>
+
+  <label>Company</label>
+  <input type="text" formControlName="company" />
+
+  <label>Interest Level (1-5)</label>
+  <input type="number" formControlName="interest" />
+  <div *ngIf="form.controls['interest'].errors?.['invalidInterest']">
+    Interest must be between 1 and 5
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">
+    Save
+  </button>
+
+  <button type="button" (click)="reset()">
+    Reset
+  </button>
+
+</form>
+
+<div *ngIf="storedMessage" class="snackbar">
+  {{ storedMessage }}
+</div>

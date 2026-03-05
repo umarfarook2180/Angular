@@ -1,0 +1,13 @@
+<div class="card">
+  <h3>{{ contact.name || 'Prospect Name' }}</h3>
+  <p>Email: {{ contact.email || 'example@email.com' }}</p>
+  <p>Company: {{ contact.company || 'Company Name' }}</p>
+  <p>Interest Level: {{ contact.interest }}</p>
+
+  <div>
+    <strong>Interest Tags:</strong>
+    <span *ngFor="let i of [].constructor(contact.interest)">
+      ⭐
+    </span>
+  </div>
+</div>

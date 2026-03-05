@@ -1,0 +1,28 @@
+<mat-card class="review-card">
+
+  <h2>Review & Confirm</h2>
+
+  <!-- Personal Info -->
+  <div class="section">
+    <h3>Personal Information</h3>
+    <p><strong>First Name:</strong> {{ personalInfo?.firstName }}</p>
+    <p><strong>Last Name:</strong> {{ personalInfo?.lastName }}</p>
+    <p><strong>Email:</strong> {{ personalInfo?.email }}</p>
+  </div>
+
+  <!-- Sessions -->
+  <div class="section">
+    <h3>Selected Sessions</h3>
+
+    <div *ngIf="selectedSessions?.length; else noSession">
+      <p *ngFor="let session of selectedSessions">
+        Session ID: {{ session }}
+      </p>
+    </div>
+
+    <ng-template #noSession>
+      <p>No sessions selected</p>
+    </ng-template>
+  </div>
+
+</mat-card>

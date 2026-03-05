@@ -1,0 +1,62 @@
+<div class="form-container">
+  <h2>Add Product</h2>
+
+  <!-- Template Driven Section -->
+  <div class="section">
+    <label>
+      Name:
+      <!-- <input type="text" [(ngModel)]="templateProduct.name" required /> -->
+       <input type="text" [(ngModel)]="templateProduct.name" required />
+<div *ngIf="!templateProduct.name" class="error">
+  Name is required
+</div>
+    </label>
+
+    <label>
+      Price:
+      <!-- <input type="number" [(ngModel)]="templateProduct.price" required /> -->
+       <input type="number" [(ngModel)]="templateProduct.price" required />
+<div *ngIf="templateProduct.price! <= 0" class="error">
+  Price must be greater than 0
+</div>
+    </label>
+
+    <label>
+      <input type="checkbox" [(ngModel)]="templateProduct.onSale" />
+      On Sale
+    </label>
+  </div>
+
+  <!-- Reactive Form Section -->
+  <form [formGroup]="productForm">
+    <div class="section">
+      <label>
+        Category:
+        <select formControlName="category">
+          <option value="">Select Category</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Footwear">Footwear</option>
+          <option value="Clothing">Clothing</option>
+        </select>
+        <div *ngIf="productForm.controls.category.invalid && productForm.controls.category.touched" class="error">
+          Category is required
+        </div>
+      </label>
+
+      <label>
+        Description:
+        <textarea formControlName="description"></textarea>
+      </label>
+
+      <label>
+        <input type="checkbox" formControlName="inStock" />
+        In Stock
+      </label>
+    </div>
+  </form>
+
+  <div class="buttons">
+    <button (click)="submit()">Save</button>
+    <button (click)="close()" class="secondary">Cancel</button>
+  </div>
+</div>

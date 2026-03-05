@@ -1,0 +1,82 @@
+<h2 class="title">Product Dashboard</h2>
+
+<!-- Filters -->
+<div class="filter-container">
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search products</mat-label>
+    <input
+      matInput
+      [(ngModel)]="searchTerm"
+      placeholder="Name or category"
+    />
+  </mat-form-field>
+
+  <mat-checkbox [(ngModel)]="filterInStock">
+    In Stock
+  </mat-checkbox>
+
+  <mat-checkbox [(ngModel)]="filterOnSale">
+    On Sale
+  </mat-checkbox>
+
+</div>
+
+
+<!-- Product Grid -->
+<div class="grid">
+
+  <div
+    class="card"
+    *ngFor="let product of filteredProducts"
+    [appOnSaleHighlight]="product.onSale"
+    (click)="selectProduct(product)"
+  >
+
+    <!-- Card Header -->
+    <div class="card-header">
+
+      <h3 class="product-name">
+        {{ product.name }}
+      </h3>
+
+      <span
+        *ngIf="product.onSale"
+        class="sale-badge"
+      >
+        SALE
+      </span>
+
+    </div>
+
+
+    <!-- Card Body -->
+    <div class="card-body">
+
+      <p class="category">
+        Category: {{ product.category }}
+      </p>
+
+      <p class="price">
+        Rs {{ product.price }}
+      </p>
+
+      <p
+        *ngIf="product.inStock"
+        class="stock in-stock"
+      >
+        ✔ In Stock
+      </p>
+
+      <p
+        *ngIf="!product.inStock"
+        class="stock out-stock"
+      >
+        ✖ Out of Stock
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

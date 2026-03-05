@@ -1,0 +1,27 @@
+<div class="container">
+  <header>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <!-- <img src="https://via.placeholder.com/40" alt="logo" /> -->
+     <img src="/favicon.ico" alt="Angular Logo" />
+    <h1>BrightWave Smart Contact Card</h1>
+  </div>
+
+  <button (click)="toggleMode()">
+    Switch to {{ isAdvanced ? 'Simple' : 'Advanced' }} Mode
+  </button>
+</header>
+
+  <div class="layout">
+    <div class="form-section">
+      <app-simple-form *ngIf="!isAdvanced" (contactChange)="currentContact = $event">
+      </app-simple-form>
+
+      <app-advanced-form *ngIf="isAdvanced" (contactChange)="currentContact = $event">
+      </app-advanced-form>
+    </div>
+
+    <div class="preview-section">
+      <app-preview-card [contact]="currentContact">
+      </app-preview-card>
+    </div>
+  </div>

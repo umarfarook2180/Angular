@@ -1,0 +1,24 @@
+<div class="session-container">
+
+  <mat-card *ngFor="let session of availableSessions" class="session-card">
+
+    <div class="header">
+      <h3>{{ session.title }}</h3>
+      <span class="badge"
+            [class.full]="session.seats === 0">
+        {{ session.seats }} seats
+      </span>
+    </div>
+
+    <p>Date: {{ session.date }}</p>
+    <p>Price: ₹{{ session.price }}</p>
+
+    <mat-checkbox
+      [disabled]="session.seats === 0"
+      (change)="toggleSession(session, $event.checked)">
+      Select Session
+    </mat-checkbox>
+
+  </mat-card>
+
+</div>

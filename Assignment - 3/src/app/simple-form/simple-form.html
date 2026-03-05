@@ -1,0 +1,49 @@
+<form #f="ngForm" (ngSubmit)="updatePreview()">
+
+  <label>Name *</label>
+  <input 
+    type="text"
+    name="name"
+    required
+    [(ngModel)]="contact.name"
+    (ngModelChange)="updatePreview()"
+  />
+  <div *ngIf="f.submitted && !contact.name">
+    Name is required
+  </div>
+
+  <label>Email *</label>
+  <input 
+    type="email"
+    name="email"
+    required
+    email
+    [(ngModel)]="contact.email"
+    (ngModelChange)="updatePreview()"
+  />
+  <div *ngIf="f.submitted && f.controls['email']?.invalid">
+    Valid email required
+  </div>
+
+  <label>Company</label>
+  <input 
+    type="text"
+    name="company"
+    [(ngModel)]="contact.company"
+    (ngModelChange)="updatePreview()"
+  />
+
+  <label>Interest Level (1-5)</label>
+  <input 
+    type="number"
+    name="interest"
+    min="1"
+    max="5"
+    [(ngModel)]="contact.interest"
+    (ngModelChange)="updatePreview()"
+  />
+
+  <button type="submit" [disabled]="f.invalid">Save</button>
+  <button type="button" (click)="resetForm(f)">Reset</button>
+
+</form>

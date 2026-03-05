@@ -1,0 +1,37 @@
+<div [formGroup]="group" class="form-container">
+
+  <!-- First Name -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>First Name</mat-label>
+    <input matInput formControlName="firstName">
+
+    <mat-error *ngIf="group.get('firstName')?.hasError('required')">
+      First name is required
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Last Name -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Last Name</mat-label>
+    <input matInput formControlName="lastName">
+
+    <mat-error *ngIf="group.get('lastName')?.hasError('required')">
+      Last name is required
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Email -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email">
+
+    <mat-error *ngIf="group.get('email')?.hasError('required')">
+      Email is required
+    </mat-error>
+
+    <mat-error *ngIf="group.get('email')?.hasError('email')">
+      Enter a valid email
+    </mat-error>
+  </mat-form-field>
+
+</div>

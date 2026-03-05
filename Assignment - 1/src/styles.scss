@@ -1,0 +1,30 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, sans-serif;
+  background: linear-gradient(to right, #f5f7fa, #e4e8f0);
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+.container {
+  padding: 32px 16px;
+  max-width: 900px;
+  margin: auto;
+} 
+
+:root {
+  --app-bg: #f5f7fa;
+}
+
+.dark-mode {
+  --app-bg: #1e1e2f;
+  color: white;
+}
+
+.dark-mode mat-card {
+  background: #2c2c3f;
+  color: white;
+}

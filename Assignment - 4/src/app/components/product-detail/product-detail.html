@@ -1,0 +1,27 @@
+<div class="detail-card" *ngIf="product">
+  <h2>{{ product.name }}</h2>
+
+  <p><strong>Category:</strong> {{ product.category }}</p>
+  <p><strong>Price:</strong> Rs {{ product.price }}</p>
+
+  <p>
+    <strong>Status:</strong>
+    <span *ngIf="product.inStock; else outStock">In Stock</span>
+    <ng-template #outStock>Out of Stock</ng-template>
+  </p>
+
+  <p>
+    <strong>Sale:</strong>
+    {{ product.onSale ? 'On Sale' : 'Not on Sale' }}
+  </p>
+
+  <p><strong>Description:</strong></p>
+  <p>{{ product.description }}</p>
+
+  <!-- <button (click)="editProduct()">Edit Product</button> -->
+  <!-- <button (click)="goBack()">Back to Products</button> -->
+   <div class="button-group">
+  <button (click)="editProduct()">Edit Product</button>
+  <button (click)="goBack()">Back to Products</button>
+</div>
+</div>
